@@ -31,3 +31,10 @@ Workflow `.github/workflows/pages.yml` publikuje obsah repozitáře při každé
 ## Exporty
 
 Přehled lze tisknout nebo uložit přes tiskový dialog jako PDF, případně exportovat do PNG, Word (.docx) a Excel (.xlsx). Exportní knihovny se načítají z CDN.
+
+## Obnovení hesla
+
+Stránka pro nastavení nového hesla:
+`https://erzzoncz-beep.github.io/pokladna_domovn-_dru-stvo/reset-password.html`
+
+Přidej tuto přesnou adresu do Supabase **Authentication → URL Configuration → Redirect URLs**. Odkaz z formuláře „Zapomněl jsem heslo“ míří přímo na tuto stránku. Na této stránce uživatel zadá nové heslo a vrátí se do pokladny.
