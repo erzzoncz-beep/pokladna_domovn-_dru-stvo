@@ -28,7 +28,16 @@ Workflow `.github/workflows/pages.yml` publikuje obsah repozitáře při každé
 - Úpravy ověřuje RLS v Postgresu, ne pouze skrytí tlačítek v prohlížeči.
 - Admin může změnit e-mail a heslo v nastavení aplikace.
 
-## Exporty
+## Exporty a e-mail PDF
 
-Tisk/PDF, PNG, CSV, XLSX, DOCX a JSON záloha. Knihovny pro XLSX/DOCX se načítají z CDN.
+Přehled lze tisknout nebo uložit přes tiskový dialog jako PDF, případně exportovat do PNG, Word (.docx) a Excel (.xlsx). Exportní knihovny se načítají z CDN.
+
+Odeslání PDF e-mailem používá Supabase Edge Function `send-cashbox-report` a Resend. Pro aktivaci:
+
+1. V Resend ověř doménu odesílatele a vytvoř API klíč.
+2. V Supabase otevři **Edge Functions** a nasaď soubor `supabase/functions/send-cashbox-report/index.ts` jako funkci `send-cashbox-report`.
+3. V Supabase **Project Settings → Edge Functions → Secrets** nastav `RESEND_API_KEY` a `REPORT_FROM_EMAIL` (např. `Pokladna domu <pokladna@tvoje-domena.cz>`).
+4. Funkce přijímá požadavky jen od přihlášeného správce, který vlastní sdílenou pokladnu. Klíč Resend je pouze v Supabase secrets a není v aplikaci ani repozitáři.
+
+Příjemce, předmět a text zprávy se ukládají k admin profilu a před odesláním je lze upravit.
 
