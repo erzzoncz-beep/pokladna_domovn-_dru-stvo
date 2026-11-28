@@ -37,4 +37,4 @@ Přehled lze tisknout nebo uložit přes tiskový dialog jako PDF, případně e
 Stránka pro nastavení nového hesla:
 `https://erzzoncz-beep.github.io/pokladna_domovn-_dru-stvo/reset-password.html`
 
-Přidej tuto přesnou adresu do Supabase **Authentication → URL Configuration → Redirect URLs**. Odkaz z formuláře „Zapomněl jsem heslo“ míří přímo na tuto stránku. Na této stránce uživatel zadá nové heslo a vrátí se do pokladny.
+V Supabase **Authentication → URL Configuration** nastav tuto adresu jako **Site URL** a přidej ji také do **Redirect URLs**. Hlavní URL pokladny může zůstat mezi povolenými Redirect URLs. Supabase dashboard při odeslání recovery e-mailu použije Site URL; formulář v aplikaci předává resetovací stránku jako vlastní návratovou adresu.
