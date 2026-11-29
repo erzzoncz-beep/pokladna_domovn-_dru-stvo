@@ -1,4 +1,4 @@
-const CACHE = 'pokladna-domu-v4';
+const CACHE = 'pokladna-domu-v5';
 const SHELL = ['./index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
@@ -11,7 +11,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/reset-password.html')) {
+  if (url.pathname.endsWith('/reset-password.html') || url.pathname.endsWith('/supabase-config.js')) {
     event.respondWith(fetch(event.request, { cache: 'no-store' }));
     return;
   }
@@ -20,5 +20,3 @@ self.addEventListener('fetch', event => {
     return response;
   }).catch(() => caches.match('./index.html'))));
 });
-
-
